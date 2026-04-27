@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_app_gradient">
+
+    <LinearLayout
+        android:id="@+id/mainContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 顶部高级标题区 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_header_gradient"
+            android:elevation="4dp"
+            android:padding="22dp">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="智能二维码扫描器"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="扫码识别 · 相册解析 · 码图生成 · 保存相册"
+                android:textSize="14sp"
+                android:textColor="#DBEAFE"
+                android:gravity="center"
+                android:paddingTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- 识别功能区 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:padding="16dp"
+            android:layout_marginTop="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="识别功能"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#111827"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="当前模式：仅二维码"
+                android:textSize="15sp"
+                android:textColor="#2563EB"
+                android:paddingBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnToggleMode"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="切换为全部码制识别"
+                android:textColor="#2563EB"
+                android:background="@drawable/bg_secondary_button"
+                android:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnScan"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="打开摄像头扫描"
+                android:textSize="17sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnPickImage"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="从相册选择图片识别"
+                android:textColor="#2563EB"
+                android:background="@drawable/bg_secondary_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- 结果显示区 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/tvResultLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="识别结果"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#111827"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvResultType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="类型：暂无"
+                android:textSize="16sp"
+                android:textColor="#2563EB"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvResultContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="请点击上方按钮开始扫描或从相册识别"
+                android:textSize="16sp"
+                android:textColor="#374151"
+                android:background="@drawable/bg_result_box"
+                android:padding="14dp"
+                android:minHeight="100dp"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnOpenUrl"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="打开网址"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null"
+                android:visibility="gone"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/btnCopy"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="复制结果"
+                android:textColor="#2563EB"
+                android:background="@drawable/bg_secondary_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- 码图生成区 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/tvGenerateLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="生成码图"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#111827"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="二维码支持中文和网址；一维条形码建议输入英文或数字。"
+                android:textSize="13sp"
+                android:textColor="#6B7280"
+                android:paddingBottom="10dp" />
+
+            <Spinner
+                android:id="@+id/spinnerGenerateFormat"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_box"
+                android:padding="10dp" />
+
+            <EditText
+                android:id="@+id/etQrInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="请输入要生成的内容"
+                android:minHeight="56dp"
+                android:background="@drawable/bg_input_box"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:inputType="textMultiLine"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnGenerateQr"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="生成码图"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnSaveCode"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="保存到相册"
+                android:textColor="#2563EB"
+                android:background="@drawable/bg_secondary_button"
+                android:backgroundTint="@null"
+                android:visibility="gone"
+                android:layout_marginTop="10dp" />
+
+            <ImageView
+                android:id="@+id/ivGeneratedQr"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_qr_preview"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                android:contentDescription="生成的码图" />
+
+        </LinearLayout>
+
+        <!-- 历史记录区 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:id="@+id/tvHistoryLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="识别历史"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#111827"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="暂无历史记录"
+                android:textSize="15sp"
+                android:textColor="#4B5563"
+                android:background="@drawable/bg_result_box"
+                android:padding="14dp"
+                android:minHeight="130dp"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnClearHistory"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="清空历史记录"
+                android:textColor="#DC2626"
+                android:background="@drawable/bg_danger_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
