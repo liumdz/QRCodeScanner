@@ -364,8 +364,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean isPhoneNumber(String text) {
-        return text.matches("^[+0-9][0-9\\-\\s()]{5,}$")
-                && Patterns.PHONE.matcher(text).matches();
+        String clean = text.replaceAll("[\\s\\-()]", "");
+        if (!clean.matches("^\\+?\\d{7,15}$")) {
+            return false;
+        }
+        return Patterns.PHONE.matcher(clean).matches();
     }
 
     private boolean isSafeWebUrl(String input) {
